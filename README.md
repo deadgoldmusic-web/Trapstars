@@ -7,6 +7,17 @@ for guitar and other instruments too.
 
 ![Main page](docs/screenshots/main.png)
 
+## ⬇️ Download
+
+**[Get the latest installer →](https://github.com/deadgoldmusic-web/Trapstars/releases/latest)**
+
+* **Mac:** download the `.pkg`, double-click, Continue → Install (installs VST3, AU and the Standalone app).
+  First time only, if macOS blocks it: right-click the `.pkg` → **Open** → **Open**.
+* **Windows:** download the `Setup.exe` and run it (installs the VST3 and the Standalone app).
+  If Windows says "protected your PC": **More info** → **Run anyway**.
+
+Then open your DAW and rescan plug-ins. TRAP STARS is listed under **TrapStars Audio**.
+
 ## Signal flow
 
 ```
