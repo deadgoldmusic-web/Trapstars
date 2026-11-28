@@ -83,7 +83,8 @@ jobs:
             lipo -info "$bin"
             lipo -info "$bin" | grep -q x86_64 && lipo -info "$bin" | grep -q arm64
             for arch in arm64 x86_64; do
-              minos=$(vtool -arch $arch -show-build "$bin" | awk '/minos/ {print $2}')
+              # arm64 reports LC_BUILD_VERSION "minos", x86_64 @10.13 reports LC_VERSION_MIN_MACOSX "version"
+              minos=$(vtool -arch $arch -show-build "$bin" | awk '/minos|^ *version / {print $2; exit}')
               echo "$arch minos=$minos"
               [ "$minos" = "10.13" ] || [ "$minos" = "11.0" ]
             done
