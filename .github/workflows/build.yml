@@ -2,12 +2,18 @@ name: Build & Test
 
 on:
   push:
+    branches: ['**']
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  # v1.2.3 tag -> 1.2.3, anything else -> 1.0.0
+  TS_VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.0.0' }}
 
 jobs:
   build:
@@ -19,25 +25,26 @@ jobs:
         include:
           - name: macOS (universal VST3 / AU / Standalone)
             os: macos-15
-            artefacts: build/TrapStars_artefacts/Release
             tests: build/TrapStarsTests_artefacts/Release/TrapStarsTests
             pluginval_zip: pluginval_macOS.zip
             pluginval_bin: pluginval.app/Contents/MacOS/pluginval
           - name: Windows (VST3 / Standalone)
             os: windows-2022
-            artefacts: build/TrapStars_artefacts/Release
             tests: build/TrapStarsTests_artefacts/Release/TrapStarsTests.exe
             pluginval_zip: pluginval_Windows.zip
             pluginval_bin: pluginval.exe
           - name: Linux (VST3 / Standalone)
             os: ubuntu-24.04
-            artefacts: build/TrapStars_artefacts/Release
             tests: build/TrapStarsTests_artefacts/Release/TrapStarsTests
             pluginval_zip: pluginval_Linux.zip
             pluginval_bin: pluginval
 
     steps:
       - uses: actions/checkout@v5
+
+      - name: Version
+        shell: bash
+        run: echo "TS_VERSION=${TS_VERSION#v}" >> "$GITHUB_ENV"
 
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
@@ -65,31 +72,88 @@ jobs:
             "${{ matrix.tests }}" .
           fi
 
-      - name: Validate AU (auval)
+      # ---------------------------------------------------------------- installers
+      - name: Build macOS installer (.pkg)
         if: runner.os == 'macOS'
-        continue-on-error: true
+        run: installer/macos/build_pkg.sh
+
+      - name: Test-install macOS package
+        if: runner.os == 'macOS'
         run: |
-          mkdir -p ~/Library/Audio/Plug-Ins/Components
-          cp -R "${{ matrix.artefacts }}/AU/TRAP STARS.component" ~/Library/Audio/Plug-Ins/Components/
+          sudo installer -pkg dist/TRAP-STARS-*-macOS.pkg -target /
+          test -d "/Library/Audio/Plug-Ins/VST3/TRAP STARS.vst3"
+          test -d "/Library/Audio/Plug-Ins/Components/TRAP STARS.component"
+          test -d "/Applications/TRAP STARS.app"
+          codesign --verify --deep "/Library/Audio/Plug-Ins/VST3/TRAP STARS.vst3"
           killall -9 AudioComponentRegistrar || true
           auval -v aumf Tst1 Tsau
 
+      - name: Build Windows installer (Setup.exe)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\iscc.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
+          & $iscc installer\windows\TrapStars.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Test-install Windows setup
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist\TRAP-STARS-*-Windows-Setup.exe | Select-Object -First 1
+          Start-Process -FilePath $setup.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/COMPONENTS=vst3,standalone' -Wait
+          if (-not (Test-Path "$env:CommonProgramFiles\VST3\TRAP STARS.vst3\Contents\x86_64-win\TRAP STARS.vst3")) { throw "VST3 not installed" }
+          if (-not (Test-Path "$env:ProgramFiles\TRAP STARS\TRAP STARS.exe")) { throw "Standalone not installed" }
+
+      # ---------------------------------------------------------------- validation
       - name: Validate VST3 (pluginval, strictness 10)
         shell: bash
         run: |
+          case "$RUNNER_OS" in
+            macOS)   VST3="/Library/Audio/Plug-Ins/VST3/TRAP STARS.vst3" ;;        # the installed copy
+            Windows) VST3="$COMMONPROGRAMFILES/VST3/TRAP STARS.vst3" ;;
+            *)       VST3="build/TrapStars_artefacts/Release/VST3/TRAP STARS.vst3" ;;
+          esac
           curl -sSL -o pluginval.zip "https://github.com/Tracktion/pluginval/releases/download/v1.0.4/${{ matrix.pluginval_zip }}"
           7z x -y pluginval.zip > /dev/null
           chmod +x "${{ matrix.pluginval_bin }}" || true
-          CMD=("./${{ matrix.pluginval_bin }}" --strictness-level 10 --validate-in-process --timeout-ms 900000
-               "${{ matrix.artefacts }}/VST3/TRAP STARS.vst3")
+          CMD=("./${{ matrix.pluginval_bin }}" --strictness-level 10 --validate-in-process --timeout-ms 900000 "$VST3")
           if [ "$RUNNER_OS" == "Linux" ]; then xvfb-run -a "${CMD[@]}"; else "${CMD[@]}"; fi
 
-      - name: Upload plugins
+      - name: Upload installer
+        if: runner.os != 'Linux'
         uses: actions/upload-artifact@v5
         with:
-          name: TRAP-STARS-${{ runner.os }}
-          path: |
-            ${{ matrix.artefacts }}/VST3
-            ${{ matrix.artefacts }}/AU
-            ${{ matrix.artefacts }}/Standalone
-          if-no-files-found: warn
+          name: TRAP-STARS-Installer-${{ runner.os }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: TRAP-STARS-Installer-*
+          merge-multiple: true
+          path: dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: TRAP STARS ${{ github.ref_name }}
+          files: dist/*
+          body: |
+            ## Download & install
+
+            **Mac:** download `TRAP-STARS-…-macOS.pkg`, double-click it and follow the steps.
+            Because the installer isn't signed by Apple yet, macOS may say it "can't be opened" the first time:
+            right-click the .pkg → **Open** → **Open** (or System Settings → Privacy & Security → **Open Anyway**).
+
+            **Windows:** download `TRAP-STARS-…-Windows-Setup.exe` and run it.
+            If Windows shows "Windows protected your PC", click **More info** → **Run anyway**.
+
+            Then open your DAW and rescan plug-ins — TRAP STARS appears under **TrapStars Audio**.
