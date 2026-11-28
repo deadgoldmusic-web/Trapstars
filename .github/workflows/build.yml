@@ -73,6 +73,22 @@ jobs:
           fi
 
       # ---------------------------------------------------------------- installers
+      - name: Check macOS binaries (universal, runs on macOS 10.13+)
+        if: runner.os == 'macOS'
+        run: |
+          for b in "build/TrapStars_artefacts/Release/VST3/TRAP STARS.vst3" \
+                   "build/TrapStars_artefacts/Release/AU/TRAP STARS.component" \
+                   "build/TrapStars_artefacts/Release/Standalone/TRAP STARS.app"; do
+            bin="$b/Contents/MacOS/TRAP STARS"
+            lipo -info "$bin"
+            lipo -info "$bin" | grep -q x86_64 && lipo -info "$bin" | grep -q arm64
+            for arch in arm64 x86_64; do
+              minos=$(vtool -arch $arch -show-build "$bin" | awk '/minos/ {print $2}')
+              echo "$arch minos=$minos"
+              [ "$minos" = "10.13" ] || [ "$minos" = "11.0" ]
+            done
+          done
+
       - name: Build macOS installer (.pkg)
         if: runner.os == 'macOS'
         run: installer/macos/build_pkg.sh

@@ -1,13 +1,14 @@
 cmake_minimum_required(VERSION 3.22)
 
+# Must be set BEFORE project(), otherwise CMake ignores them and builds for the
+# runner's own macOS version / CPU only.
+set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Minimum macOS version")
+set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Universal binary (Apple Silicon + Intel)")
+
 project(TRAP_STARS VERSION 1.0.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Minimum macOS version")
-if(APPLE)
-    set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Universal binary")
-endif()
 
 # ------------------------------------------------------------------------------
 # JUCE: use -DJUCE_DIR=/path/to/JUCE, a ./JUCE checkout/submodule, or download it.
