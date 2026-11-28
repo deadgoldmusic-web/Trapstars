@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="808 Demon" mode="DEMON" tags="Demon,Dark,Distorted,808" author="TRAP STARS Factory">
+  <Param id="pitch" value="-12"/>
+  <Param id="formant" value="-6"/>
+  <Param id="octDown" value="60"/>
+  <Param id="ampModel" value="2"/>
+  <Param id="drive" value="60"/>
+  <Param id="bass" value="4"/>
+  <Param id="cabType" value="2"/>
+  <Param id="micType" value="1"/>
+  <Param id="revWet" value="20"/>
+  <Param id="revDamp" value="75"/>
+</TrapStarsPreset>

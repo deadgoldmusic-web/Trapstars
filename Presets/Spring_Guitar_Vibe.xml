@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Spring Guitar Vibe" mode="TRAP" tags="Guitar,Spring,Amp" author="TRAP STARS Factory">
+  <Param id="source" value="1"/>
+  <Param id="retune" value="0"/>
+  <Param id="octDown" value="0"/>
+  <Param id="formant" value="0"/>
+  <Param id="ampModel" value="1"/>
+  <Param id="drive" value="35"/>
+  <Param id="pedalOn" value="1"/>
+  <Param id="pedalType" value="0"/>
+  <Param id="pedalDrive" value="35"/>
+  <Param id="pedalTone" value="55"/>
+  <Param id="cabType" value="1"/>
+  <Param id="micType" value="0"/>
+  <Param id="revAlgo" value="2"/>
+  <Param id="revDecay" value="2.5"/>
+  <Param id="revWet" value="35"/>
+  <Param id="revSize" value="55"/>
+  <Param id="dlyOn" value="0"/>
+  <Param id="gateOn" value="0"/>
+  <Param id="duck" value="0"/>
+  <Param id="width" value="100"/>
+</TrapStarsPreset>

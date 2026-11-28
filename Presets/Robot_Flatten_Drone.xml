@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Robot Flatten Drone" mode="TRAP" tags="Robot,Flatten,FX" author="TRAP STARS Factory">
+  <Param id="flatten" value="1"/>
+  <Param id="flattenKey" value="9"/>
+  <Param id="flattenOct" value="3"/>
+  <Param id="retuneSpeed" value="0"/>
+  <Param id="octDown" value="35"/>
+  <Param id="revWet" value="15"/>
+</TrapStarsPreset>

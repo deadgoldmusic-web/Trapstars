@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Helium Hype" mode="TRAP" tags="AdLib,Chipmunk,Bright" author="TRAP STARS Factory">
+  <Param id="pitch" value="12"/>
+  <Param id="formantLink" value="1"/>
+  <Param id="octDown" value="0"/>
+  <Param id="dlySync" value="3"/>
+  <Param id="dlyMix" value="15"/>
+</TrapStarsPreset>

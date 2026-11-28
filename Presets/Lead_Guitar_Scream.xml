@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Lead Guitar Scream" mode="EDM" tags="Guitar,Lead,Distorted" author="TRAP STARS Factory">
+  <Param id="source" value="1"/>
+  <Param id="retune" value="0"/>
+  <Param id="octUp" value="0"/>
+  <Param id="ampModel" value="5"/>
+  <Param id="drive" value="70"/>
+  <Param id="pedalOn" value="1"/>
+  <Param id="pedalType" value="1"/>
+  <Param id="pedalDrive" value="50"/>
+  <Param id="cabType" value="2"/>
+  <Param id="micType" value="0"/>
+  <Param id="revAlgo" value="0"/>
+  <Param id="revWet" value="22"/>
+  <Param id="dlySync" value="9"/>
+  <Param id="dlyMix" value="25"/>
+  <Param id="gateOn" value="0"/>
+</TrapStarsPreset>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Chipmunk Ad-Lib" mode="TRAP" tags="AdLib,FX,Chipmunk" author="TRAP STARS Factory">
+  <Param id="pitch" value="7"/>
+  <Param id="formantLink" value="1"/>
+  <Param id="formant" value="0"/>
+  <Param id="octDown" value="0"/>
+  <Param id="retune" value="0"/>
+  <Param id="dlyMix" value="20"/>
+  <Param id="dlySync" value="6"/>
+</TrapStarsPreset>

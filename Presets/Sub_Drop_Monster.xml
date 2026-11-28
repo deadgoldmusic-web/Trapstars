@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Sub Drop Monster" mode="DEMON" tags="Drop,808,Dark" author="TRAP STARS Factory">
+  <Param id="dropAmount" value="36"/>
+  <Param id="dropCurve" value="1"/>
+  <Param id="dropLength" value="1"/>
+  <Param id="octDown" value="70"/>
+</TrapStarsPreset>

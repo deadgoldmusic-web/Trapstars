@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Amp Fuzz Scream" mode="DEMON" tags="Distorted,Scream,Amp" author="TRAP STARS Factory">
+  <Param id="pitch" value="0"/>
+  <Param id="formant" value="0"/>
+  <Param id="octDown" value="10"/>
+  <Param id="ampModel" value="2"/>
+  <Param id="drive" value="85"/>
+  <Param id="cabType" value="5"/>
+  <Param id="micType" value="0"/>
+  <Param id="speakerVol" value="-4"/>
+  <Param id="revWet" value="18"/>
+</TrapStarsPreset>

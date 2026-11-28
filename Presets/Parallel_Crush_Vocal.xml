@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Parallel Crush Vocal" mode="TRAP" tags="Parallel,Distorted,Mix" author="TRAP STARS Factory">
+  <Param id="ampModel" value="1"/>
+  <Param id="drive" value="75"/>
+  <Param id="parallel" value="60"/>
+  <Param id="mix" value="100"/>
+  <Param id="octDown" value="0"/>
+  <Param id="revWet" value="15"/>
+</TrapStarsPreset>

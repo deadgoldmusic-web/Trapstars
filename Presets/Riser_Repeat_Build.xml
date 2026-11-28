@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Riser Repeat Build" mode="EDM" tags="Build,Stutter,Riser" author="TRAP STARS Factory">
+  <Param id="repeatSize" value="2"/>
+  <Param id="repeatPitch" value="2"/>
+  <Param id="revWet" value="40"/>
+  <Param id="revDecay" value="8"/>
+</TrapStarsPreset>

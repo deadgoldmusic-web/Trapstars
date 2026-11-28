@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Wide Ping-Pong Hook" mode="EDM" tags="Delay,Wide,Hook" author="TRAP STARS Factory">
+  <Param id="dlyPingPong" value="1"/>
+  <Param id="dlySync" value="6"/>
+  <Param id="dlyMix" value="30"/>
+  <Param id="dlyFeedback" value="45"/>
+  <Param id="width" value="180"/>
+</TrapStarsPreset>

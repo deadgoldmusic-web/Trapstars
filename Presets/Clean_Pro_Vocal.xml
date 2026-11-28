@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Clean Pro Vocal" mode="TRAP" tags="Clean,Mix,Pro" author="TRAP STARS Factory">
+  <Param id="retune" value="1"/>
+  <Param id="retuneScale" value="1"/>
+  <Param id="retuneSpeed" value="25"/>
+  <Param id="octDown" value="0"/>
+  <Param id="ampOn" value="0"/>
+  <Param id="cabOn" value="0"/>
+  <Param id="revAlgo" value="1"/>
+  <Param id="revWet" value="15"/>
+  <Param id="dlyMix" value="8"/>
+  <Param id="gateOn" value="0"/>
+  <Param id="width" value="110"/>
+</TrapStarsPreset>

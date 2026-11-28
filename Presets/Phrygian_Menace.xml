@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Phrygian Menace" mode="DEMON" tags="Tune,Dark,Demon" author="TRAP STARS Factory">
+  <Param id="retune" value="1"/>
+  <Param id="retuneKey" value="4"/>
+  <Param id="retuneScale" value="3"/>
+  <Param id="retuneSpeed" value="4"/>
+  <Param id="pitch" value="-5"/>
+  <Param id="formant" value="-3"/>
+</TrapStarsPreset>

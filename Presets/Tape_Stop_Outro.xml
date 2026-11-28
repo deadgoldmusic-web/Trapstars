@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Tape Stop Outro" mode="TRAP" tags="Drop,TapeStop,Outro" author="TRAP STARS Factory">
+  <Param id="dropCurve" value="2"/>
+  <Param id="dropLength" value="2"/>
+  <Param id="dropAmount" value="24"/>
+  <Param id="revWet" value="18"/>
+</TrapStarsPreset>

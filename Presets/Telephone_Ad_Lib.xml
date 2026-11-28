@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Telephone Ad-Lib" mode="TRAP" tags="Phone,AdLib" author="TRAP STARS Factory">
+  <Param id="ampModel" value="4"/>
+  <Param id="drive" value="40"/>
+  <Param id="pitch" value="5"/>
+  <Param id="cabType" value="4"/>
+  <Param id="dlyMix" value="25"/>
+</TrapStarsPreset>

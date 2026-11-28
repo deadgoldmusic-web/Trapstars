@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Octave Stack Hook" mode="TRAP" tags="Hook,Stack,Trap" author="TRAP STARS Factory">
+  <Param id="octDown" value="55"/>
+  <Param id="octUp" value="35"/>
+  <Param id="retune" value="1"/>
+  <Param id="retuneScale" value="2"/>
+  <Param id="retuneSpeed" value="6"/>
+  <Param id="width" value="150"/>
+</TrapStarsPreset>

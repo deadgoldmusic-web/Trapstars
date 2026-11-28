@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Megaphone MC" mode="TRAP" tags="Megaphone,LoFi,Rap" author="TRAP STARS Factory">
+  <Param id="ampModel" value="4"/>
+  <Param id="drive" value="35"/>
+  <Param id="cabType" value="5"/>
+  <Param id="room" value="0"/>
+  <Param id="octDown" value="0"/>
+  <Param id="revWet" value="10"/>
+</TrapStarsPreset>

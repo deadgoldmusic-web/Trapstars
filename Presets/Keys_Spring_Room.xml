@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Keys Spring Room" mode="ANGEL" tags="Instrument,Keys,Spring" author="TRAP STARS Factory">
+  <Param id="source" value="2"/>
+  <Param id="pitch" value="0"/>
+  <Param id="formant" value="0"/>
+  <Param id="octUp" value="0"/>
+  <Param id="retune" value="0"/>
+  <Param id="ampModel" value="0"/>
+  <Param id="drive" value="15"/>
+  <Param id="cabOn" value="1"/>
+  <Param id="cabType" value="0"/>
+  <Param id="micType" value="2"/>
+  <Param id="room" value="30"/>
+  <Param id="revAlgo" value="2"/>
+  <Param id="revDecay" value="3.5"/>
+  <Param id="revWet" value="30"/>
+  <Param id="gateOn" value="0"/>
+</TrapStarsPreset>

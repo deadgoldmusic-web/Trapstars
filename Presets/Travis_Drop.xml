@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Travis Drop" mode="TRAP" tags="Trap,Hook,Dark,Drop" author="TRAP STARS Factory">
+  <Param id="retune" value="1"/>
+  <Param id="retuneScale" value="2"/>
+  <Param id="retuneSpeed" value="0"/>
+  <Param id="formant" value="-1.5"/>
+  <Param id="octDown" value="40"/>
+  <Param id="drive" value="30"/>
+  <Param id="revAlgo" value="1"/>
+  <Param id="revWet" value="24"/>
+  <Param id="revSize" value="50"/>
+  <Param id="dlySync" value="7"/>
+  <Param id="dlyMix" value="18"/>
+  <Param id="width" value="140"/>
+  <Param id="dropAmount" value="12"/>
+  <Param id="dropCurve" value="1"/>
+  <Param id="duck" value="50"/>
+</TrapStarsPreset>

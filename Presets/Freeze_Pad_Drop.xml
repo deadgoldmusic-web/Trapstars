@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Freeze Pad Drop" mode="EDM" tags="Drop,Pad,FX,Freeze" author="TRAP STARS Factory">
+  <Param id="revAlgo" value="5"/>
+  <Param id="revSize" value="90"/>
+  <Param id="revDecay" value="30"/>
+  <Param id="revWet" value="55"/>
+  <Param id="revDamp" value="30"/>
+  <Param id="duck" value="20"/>
+  <Param id="octUp" value="20"/>
+</TrapStarsPreset>

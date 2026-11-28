@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Shimmer Angel" mode="ANGEL" tags="Angel,Ambient,Shimmer" author="TRAP STARS Factory">
+  <Param id="pitch" value="12"/>
+  <Param id="formant" value="4"/>
+  <Param id="octUp" value="40"/>
+  <Param id="revAlgo" value="3"/>
+  <Param id="revDecay" value="14"/>
+  <Param id="revWet" value="45"/>
+  <Param id="revSize" value="95"/>
+  <Param id="width" value="190"/>
+</TrapStarsPreset>

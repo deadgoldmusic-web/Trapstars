@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Fuzz Bass Synth" mode="DEMON" tags="Instrument,Fuzz,Bass" author="TRAP STARS Factory">
+  <Param id="source" value="2"/>
+  <Param id="pitch" value="0"/>
+  <Param id="formant" value="0"/>
+  <Param id="octDown" value="40"/>
+  <Param id="pedalOn" value="1"/>
+  <Param id="pedalType" value="2"/>
+  <Param id="pedalDrive" value="60"/>
+  <Param id="ampModel" value="2"/>
+  <Param id="drive" value="40"/>
+  <Param id="revWet" value="10"/>
+  <Param id="monoFreq" value="200"/>
+  <Param id="gateOn" value="0"/>
+</TrapStarsPreset>

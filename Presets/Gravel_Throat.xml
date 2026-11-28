@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Gravel Throat" mode="DEMON" tags="Demon,Formant,Dark" author="TRAP STARS Factory">
+  <Param id="pitch" value="0"/>
+  <Param id="formant" value="-8"/>
+  <Param id="octDown" value="20"/>
+  <Param id="drive" value="55"/>
+  <Param id="ampModel" value="1"/>
+</TrapStarsPreset>

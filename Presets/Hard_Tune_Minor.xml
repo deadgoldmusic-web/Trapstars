@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Hard Tune Minor" mode="TRAP" tags="Tune,Trap,Clean" author="TRAP STARS Factory">
+  <Param id="retune" value="1"/>
+  <Param id="retuneScale" value="2"/>
+  <Param id="retuneSpeed" value="0"/>
+  <Param id="octDown" value="0"/>
+  <Param id="drive" value="10"/>
+  <Param id="gateOn" value="0"/>
+</TrapStarsPreset>

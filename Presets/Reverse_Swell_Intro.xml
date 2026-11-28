@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Reverse Swell Intro" mode="EDM" tags="Intro,FX,Reverse" author="TRAP STARS Factory">
+  <Param id="revAlgo" value="4"/>
+  <Param id="revSize" value="70"/>
+  <Param id="revDecay" value="5"/>
+  <Param id="revWet" value="60"/>
+  <Param id="revDry" value="60"/>
+  <Param id="dlyMix" value="10"/>
+  <Param id="retune" value="0"/>
+</TrapStarsPreset>

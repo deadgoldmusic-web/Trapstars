@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Reverse Slice Glitch" mode="EDM" tags="Reverse,Glitch,FX" author="TRAP STARS Factory">
+  <Param id="reverseSlice" value="1"/>
+  <Param id="gateRate" value="0"/>
+  <Param id="gateDepth" value="0"/>
+  <Param id="revWet" value="25"/>
+</TrapStarsPreset>

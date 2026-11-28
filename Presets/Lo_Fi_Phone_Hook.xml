@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Lo-Fi Phone Hook" mode="TRAP" tags="LoFi,Hook,Phone" author="TRAP STARS Factory">
+  <Param id="ampModel" value="4"/>
+  <Param id="drive" value="45"/>
+  <Param id="cabType" value="4"/>
+  <Param id="micType" value="0"/>
+  <Param id="revAlgo" value="1"/>
+  <Param id="revWet" value="12"/>
+  <Param id="width" value="80"/>
+  <Param id="retuneSpeed" value="8"/>
+  <Param id="octDown" value="0"/>
+</TrapStarsPreset>

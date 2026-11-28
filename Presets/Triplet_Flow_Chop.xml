@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Triplet Flow Chop" mode="TRAP" tags="Chop,Triplet,Flow" author="TRAP STARS Factory">
+  <Param id="gateDepth" value="80"/>
+  <Param id="gateRate" value="4"/>
+  <Param id="step1" value="1"/>
+  <Param id="step2" value="1"/>
+  <Param id="step3" value="0"/>
+  <Param id="step4" value="1"/>
+  <Param id="step5" value="1"/>
+  <Param id="step6" value="0"/>
+  <Param id="step7" value="1"/>
+  <Param id="step8" value="0"/>
+  <Param id="step9" value="1"/>
+  <Param id="step10" value="1"/>
+  <Param id="step11" value="0"/>
+  <Param id="step12" value="1"/>
+  <Param id="step13" value="0"/>
+  <Param id="step14" value="1"/>
+  <Param id="step15" value="1"/>
+  <Param id="step16" value="0"/>
+</TrapStarsPreset>

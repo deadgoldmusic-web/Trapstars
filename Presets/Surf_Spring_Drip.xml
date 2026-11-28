@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Surf Spring Drip" mode="TRAP" tags="Guitar,Spring,Clean" author="TRAP STARS Factory">
+  <Param id="source" value="1"/>
+  <Param id="retune" value="0"/>
+  <Param id="octDown" value="0"/>
+  <Param id="ampModel" value="0"/>
+  <Param id="drive" value="20"/>
+  <Param id="cabType" value="0"/>
+  <Param id="revAlgo" value="2"/>
+  <Param id="revDecay" value="4.5"/>
+  <Param id="revWet" value="45"/>
+  <Param id="revSize" value="70"/>
+  <Param id="gateOn" value="0"/>
+  <Param id="dlyOn" value="0"/>
+</TrapStarsPreset>

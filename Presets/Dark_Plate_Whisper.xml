@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Dark Plate Whisper" mode="TRAP" tags="Plate,Dark,Intimate" author="TRAP STARS Factory">
+  <Param id="formant" value="-3"/>
+  <Param id="revAlgo" value="1"/>
+  <Param id="revDamp" value="70"/>
+  <Param id="revWet" value="28"/>
+  <Param id="drive" value="5"/>
+  <Param id="octDown" value="0"/>
+</TrapStarsPreset>

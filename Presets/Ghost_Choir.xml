@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Ghost Choir" mode="ANGEL" tags="Angel,Choir,Stack" author="TRAP STARS Factory">
+  <Param id="octUp" value="50"/>
+  <Param id="octDown" value="30"/>
+  <Param id="formant" value="2"/>
+  <Param id="pitch" value="0"/>
+  <Param id="revAlgo" value="3"/>
+  <Param id="revDecay" value="12"/>
+  <Param id="revWet" value="50"/>
+</TrapStarsPreset>

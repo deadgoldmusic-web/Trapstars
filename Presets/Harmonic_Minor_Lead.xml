@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Harmonic Minor Lead" mode="EDM" tags="Tune,Lead,EDM" author="TRAP STARS Factory">
+  <Param id="retune" value="1"/>
+  <Param id="retuneKey" value="2"/>
+  <Param id="retuneScale" value="4"/>
+  <Param id="retuneSpeed" value="3"/>
+  <Param id="octUp" value="35"/>
+</TrapStarsPreset>

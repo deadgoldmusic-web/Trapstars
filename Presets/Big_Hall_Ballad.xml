@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrapStarsPreset version="2" name="Big Hall Ballad" mode="ANGEL" tags="Hall,Ballad,Clean" author="TRAP STARS Factory">
+  <Param id="pitch" value="0"/>
+  <Param id="formant" value="0"/>
+  <Param id="octUp" value="0"/>
+  <Param id="retuneSpeed" value="30"/>
+  <Param id="revAlgo" value="0"/>
+  <Param id="revDecay" value="8"/>
+  <Param id="revWet" value="35"/>
+  <Param id="revPreDelay" value="60"/>
+</TrapStarsPreset>
