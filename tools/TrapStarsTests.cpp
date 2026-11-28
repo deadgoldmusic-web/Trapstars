@@ -309,6 +309,18 @@ int main (int argc, char** argv)
         CHECK (proc2->presets.getMode() == modes::Demon, "mode not restored");
         std::cout << "[state] round trip: " << NumParams << " params, macros, MIDI learn, mode -> " << (mismatches == 0 ? "OK" : "FAIL") << "\n";
 
+        // pluginval-style: host leaves bools at in-between raw values, then recalls state
+        {
+            juce::MemoryBlock saved; proc2->getStateInformation (saved);
+            const float before = proc2->param (gateOn)->getValue();
+            proc2->param (gateOn)->setValueNotifyingHost (before > 0.5f ? 0.89f : 0.28f);
+            proc2->param (step2)->setValueNotifyingHost (0.44f);
+            proc2->setStateInformation (saved.getData(), (int) saved.getSize());
+            CHECK (std::abs (proc2->param (gateOn)->getValue() - before) < 1.0e-5f, "bool param not restored exactly (gateOn)");
+            CHECK (std::abs (proc2->param (step2)->getValue() - 1.f) < 1.0e-5f, "bool param not restored exactly (step2)");
+            std::cout << "[state] in-between bool values restored exactly\n";
+        }
+
         // v1 session migration: revMix -> revWet / revDry
         {
             juce::XmlElement v1 ("TRAPSTARS"); v1.setAttribute ("version", 1);

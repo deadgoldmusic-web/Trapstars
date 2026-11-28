@@ -185,6 +185,20 @@ void TrapStarsProcessor::setStateInformation (const void* data, int size)
     midiLearn.fromTree (tree.getChildWithName (MidiLearn::treeId));
     tree.setProperty ("version", kStateVersion, nullptr);
     apvts.replaceState (tree);
+
+    // APVTS skips a parameter whose cached (snapped) value already equals the stored
+    // one, which leaves bool/choice params holding an in-between raw value set by the
+    // host (e.g. 0.28). Push every stored value explicitly so recall is always exact.
+    for (auto child : tree)
+    {
+        if (! child.hasType ("PARAM")) continue;
+        const int idx = indexOf (child.getProperty ("id").toString());
+        if (idx < 0 || ! child.hasProperty ("value")) continue;
+        auto* p = raw[idx];
+        const float norm = p->convertTo0to1 ((float) child.getProperty ("value"));
+        if (std::abs (p->getValue() - norm) > 1.0e-6f)
+            p->setValueNotifyingHost (norm);
+    }
     undo.clearUndoHistory();
 }
 

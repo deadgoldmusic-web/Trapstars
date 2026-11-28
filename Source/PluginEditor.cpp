@@ -33,7 +33,8 @@ TrapStarsEditor::TrapStarsEditor (TrapStarsProcessor& p)
     presetBar.onOpenBrowser = [this]
     {
         browser = std::make_unique<PresetBrowser> (proc);
-        browser->onClose = [this] { MessageManager::callAsync ([sp = SafePointer<TrapStarsEditor> (this)] { if (sp) sp->browser.reset(); }); };
+        SafePointer<TrapStarsEditor> safeThis (this);
+        browser->onClose = [safeThis] { MessageManager::callAsync ([safeThis] { if (safeThis != nullptr) safeThis->browser.reset(); }); };
         root.addAndMakeVisible (*browser);
         browser->setBounds (0, 0, kW, kH);
     };

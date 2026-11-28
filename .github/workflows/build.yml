@@ -18,7 +18,7 @@ jobs:
       matrix:
         include:
           - name: macOS (universal VST3 / AU / Standalone)
-            os: macos-14
+            os: macos-15
             artefacts: build/TrapStars_artefacts/Release
             tests: build/TrapStarsTests_artefacts/Release/TrapStarsTests
             pluginval_zip: pluginval_macOS.zip
@@ -37,7 +37,7 @@ jobs:
             pluginval_bin: pluginval
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
@@ -75,7 +75,6 @@ jobs:
           auval -v aumf Tst1 Tsau
 
       - name: Validate VST3 (pluginval, strictness 10)
-        continue-on-error: true
         shell: bash
         run: |
           curl -sSL -o pluginval.zip "https://github.com/Tracktion/pluginval/releases/download/v1.0.4/${{ matrix.pluginval_zip }}"
@@ -86,7 +85,7 @@ jobs:
           if [ "$RUNNER_OS" == "Linux" ]; then xvfb-run -a "${CMD[@]}"; else "${CMD[@]}"; fi
 
       - name: Upload plugins
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: TRAP-STARS-${{ runner.os }}
           path: |
