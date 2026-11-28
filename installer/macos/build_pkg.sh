@@ -24,7 +24,12 @@ make_component () {   # name  source-bundle  install-location  [postinstall-scri
     xattr -cr "$bundle"
     codesign --force --deep --sign - "$bundle"          # ad-hoc signature (required on Apple Silicon)
     pkgbuild --analyze --root "$root" "$WORK/$name.plist"
-    /usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" "$WORK/$name.plist"
+    # never let Installer "relocate" a bundle to some other copy it finds on disk
+    local i=0
+    while /usr/libexec/PlistBuddy -c "Print :$i" "$WORK/$name.plist" >/dev/null 2>&1; do
+        /usr/libexec/PlistBuddy -c "Set :$i:BundleIsRelocatable false" "$WORK/$name.plist"
+        i=$((i + 1))
+    done
     local scriptArgs=()
     if [ -n "$post" ]; then
         mkdir -p "$WORK/$name-scripts"
@@ -33,7 +38,7 @@ make_component () {   # name  source-bundle  install-location  [postinstall-scri
         scriptArgs=(--scripts "$WORK/$name-scripts")
     fi
     pkgbuild --root "$root" --component-plist "$WORK/$name.plist" --install-location "$dest" \
-             --identifier "$ID.$name" --version "$VERSION" "${scriptArgs[@]}" "$WORK/$name.pkg"
+             --identifier "$ID.$name" --version "$VERSION" ${scriptArgs[@]+"${scriptArgs[@]}"} "$WORK/$name.pkg"
 }
 
 make_component vst3 "$ART/VST3/TRAP STARS.vst3"      "/Library/Audio/Plug-Ins/VST3"
