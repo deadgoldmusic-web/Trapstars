@@ -1,0 +1,96 @@
+name: Build & Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS (universal VST3 / AU / Standalone)
+            os: macos-14
+            artefacts: build/TrapStars_artefacts/Release
+            tests: build/TrapStarsTests_artefacts/Release/TrapStarsTests
+            pluginval_zip: pluginval_macOS.zip
+            pluginval_bin: pluginval.app/Contents/MacOS/pluginval
+          - name: Windows (VST3 / Standalone)
+            os: windows-2022
+            artefacts: build/TrapStars_artefacts/Release
+            tests: build/TrapStarsTests_artefacts/Release/TrapStarsTests.exe
+            pluginval_zip: pluginval_Windows.zip
+            pluginval_bin: pluginval.exe
+          - name: Linux (VST3 / Standalone)
+            os: ubuntu-24.04
+            artefacts: build/TrapStars_artefacts/Release
+            tests: build/TrapStarsTests_artefacts/Release/TrapStarsTests
+            pluginval_zip: pluginval_Linux.zip
+            pluginval_bin: pluginval
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build xvfb libasound2-dev libx11-dev libxrandr-dev libxinerama-dev \
+            libxcursor-dev libxext-dev libfreetype-dev libfontconfig1-dev libgl1-mesa-dev
+
+      - name: Configure
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" == "Linux" ]; then GEN="-G Ninja"; else GEN=""; fi
+          cmake -S . -B build $GEN -DCMAKE_BUILD_TYPE=Release -DTRAPSTARS_BUILD_TESTS=ON
+
+      - name: Build
+        shell: bash
+        run: cmake --build build --config Release --parallel 4
+
+      - name: Run DSP / processor tests
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" == "Linux" ]; then
+            xvfb-run -a "${{ matrix.tests }}" .
+          else
+            "${{ matrix.tests }}" .
+          fi
+
+      - name: Validate AU (auval)
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R "${{ matrix.artefacts }}/AU/TRAP STARS.component" ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          auval -v aumf Tst1 Tsau
+
+      - name: Validate VST3 (pluginval, strictness 10)
+        continue-on-error: true
+        shell: bash
+        run: |
+          curl -sSL -o pluginval.zip "https://github.com/Tracktion/pluginval/releases/download/v1.0.4/${{ matrix.pluginval_zip }}"
+          7z x -y pluginval.zip > /dev/null
+          chmod +x "${{ matrix.pluginval_bin }}" || true
+          CMD=("./${{ matrix.pluginval_bin }}" --strictness-level 10 --validate-in-process --timeout-ms 900000
+               "${{ matrix.artefacts }}/VST3/TRAP STARS.vst3")
+          if [ "$RUNNER_OS" == "Linux" ]; then xvfb-run -a "${CMD[@]}"; else "${CMD[@]}"; fi
+
+      - name: Upload plugins
+        uses: actions/upload-artifact@v4
+        with:
+          name: TRAP-STARS-${{ runner.os }}
+          path: |
+            ${{ matrix.artefacts }}/VST3
+            ${{ matrix.artefacts }}/AU
+            ${{ matrix.artefacts }}/Standalone
+          if-no-files-found: warn
